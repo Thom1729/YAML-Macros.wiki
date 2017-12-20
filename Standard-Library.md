@@ -46,3 +46,74 @@ Includes the file located at `path`. The file should exist and should be a valid
 ### `!include_resource(path)`
 
 As `!include`, except that `path` is interpreted as a partial path to a Sublime Text resource. The algorithm should be identical to `sublime.find_resources`; the first result will be found.
+
+## `extend`
+
+The `extend` library lets you modify a YAML document by applying "extensions" to it.
+
+### `!apply(base, *extensions)`
+
+Given a `base` value, applies each of the `extensions` to it in order.
+
+### `!merge(items: dict)`
+
+Returns an extension that will merge the given items into a mapping.
+
+Example:
+
+```yaml
+!apply
+- { foo: a, bar: b }
+- !merge { foo: x, xyzzy: y }
+```
+
+Result:
+
+```yaml
+{ foo: x, bar: b, xyzzy: y }
+```
+
+### `!prepend(items: sequence)`
+
+Returns an extension that will prepend the given items into a sequence.
+
+Example:
+
+```yaml
+!apply
+- [a, b, c]
+- !prepend Q
+- !prepend [x, y, z]
+```
+
+Result:
+
+```yaml
+[x, y, z, Q, a, b, c]
+```
+
+## `syntax`
+
+This library facilitates writing [Sublime Text syntax definitions](http://www.sublimetext.com/docs/3/syntax.html).
+
+### `!meta(scope: string)`
+
+### `rule(**args)`
+
+A utility Python function that produces a single rule with the keys in the conventional order. Used internally, but may be useful for creating your own macros.
+
+Example:
+
+```python
+rule(
+    match=r'\bfoo\b',
+    scope='keyword.operator.foo',
+)
+```
+
+Result:
+
+```yaml
+match: \bfoo\b
+scope: keyword.operator.foo
+```
