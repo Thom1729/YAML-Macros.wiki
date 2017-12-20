@@ -34,3 +34,15 @@ The name of the bound arguments is determined by `as`:
 
 - If `as` is omitted, the item's value is bound to the argument `item`.
 - If `as` is a single value, the item's value is bound to that name.
+
+## `include`
+
+The `include` library lets you include another YAML file.
+
+### `!include(path)`
+
+Includes the file located at `path`. The file should exist and should be a valid YAML file. If it uses macros, they will be evaluated. That file will inherit all of the arguments of the importing file, except that `file_path` will be set to the value of `path`. The `!include` macro will return the entirety of the included file.
+
+### `!include_resource(path)`
+
+As `!include`, except that `path` is interpreted as a partial path to a Sublime Text resource. The algorithm should be identical to `sublime.find_resources`; the first result will be found.
